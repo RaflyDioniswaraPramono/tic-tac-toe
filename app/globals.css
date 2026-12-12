@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+:root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --line: #d9d3c7;
+    --text: #2c2a26;
+    --muted: #7c766b;
+    --x: #2563eb;
+    --o: #dc2626;
+    --accent: #2c2a26;
+}
+
+@theme inline {
+    --color-background: var(--bg);
+    --color-foreground: var(--text);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    background: var(--bg);
+}
+
+/* ---------- Layout ---------- */
+.game-shell {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3rem) 1.25rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.game-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.col-main,
+.col-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.play-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    width: 100%;
+    max-width: min(440px, 56vh);
+    margin: 0 auto;
+}
+
+.title {
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--text);
+}
+
+/* ---------- Scoreboard ---------- */
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.score-card {
+    border-radius: 14px;
+    padding: 0.85rem 0.5rem;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.score-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.score-mark {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.score-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-top: 0.25rem;
+    line-height: 1.1;
+}
+
+.score-x .score-mark,
+.score-x .score-value {
+    color: var(--x);
+}
+.score-o .score-mark,
+.score-o .score-value {
+    color: var(--o);
+}
+.score-draw .score-mark,
+.score-draw .score-value {
+    color: var(--muted);
+}
+
+/* ---------- Status ---------- */
+.status {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.status-win {
+    border-color: var(--text);
+}
+.status-draw {
+    color: var(--muted);
+}
+
+/* ---------- Board ---------- */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    aspect-ratio: 1 / 1;
+    padding: 6px;
+    border-radius: 16px;
+    background: var(--line);
+    border: 1px solid var(--line);
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: none;
+    background: var(--surface);
+    cursor: pointer;
+    transition:
+        transform 0.1s ease,
+        background 0.15s ease;
+    font-size: clamp(2rem, 11vw, 3rem);
+}
+
+.cell-open:hover {
+    background: #f1ede4;
+}
+
+.cell-open:active {
+    transform: scale(0.97);
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.cell-win {
+    background: #eef4ff;
+}
+.cell-win.cell-o {
+    background: #fdeeee;
+}
+
+.mark-pop {
+    display: inline-block;
+    font-weight: 800;
+    line-height: 1;
+    animation: pop 0.2s ease-out;
+}
+
+.cell-x .mark-pop {
+    color: var(--x);
+}
+.cell-o .mark-pop {
+    color: var(--o);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.btn {
+    border-radius: 10px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+        transform 0.1s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    color: #fff;
+    background: var(--accent);
+}
+.btn-primary:hover {
+    background: #000;
+}
+
+.btn-ghost {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--line);
+}
+.btn-ghost:hover {
+    background: #f1ede4;
+}
+
+/* ---------- Theme picker ---------- */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.panel-title {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+.theme-options {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.theme-chip {
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
+    padding: 0.4rem 0.6rem;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition:
+        transform 0.1s ease,
+        border-color 0.15s ease,
+        background 0.15s ease;
+}
+
+.theme-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.theme-chip:hover {
+    border-color: var(--muted);
+}
+
+.theme-chip-active {
+    border-color: var(--text);
+    background: #f1ede4;
+}
+
+/* ---------- Responsive: 2 columns on medium & large, 1 column on small ---------- */
+@media (min-width: 768px) {
+    .game-shell {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+    .game-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: start;
+        gap: 2rem;
+    }
+    .col-side {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 1.5rem;
+    }
+    .col-main {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+/* ---------- Animations ---------- */
+@keyframes pop {
+    0% {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
